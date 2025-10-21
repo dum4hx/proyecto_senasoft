@@ -28,7 +28,7 @@ class Usuarios(models.Model):
     numero_identificacion = models.CharField(max_length=50)
     fk_tipo_identificacion = models.ForeignKey(TipoIdentificacion, on_delete=models.CASCADE)
     celular = models.CharField(max_length=20)
-    correo = models.EmailField(unique=True)
+    email = models.EmailField(unique=True)
     activo = models.BooleanField(default=True)
     fecha_creacion = models.DateField(auto_now_add=True)
     fecha_actualizacion = models.DateField(auto_now=True)
@@ -119,7 +119,7 @@ class Ciudades(models.Model):
     nombre = models.CharField(max_length=100)
     activo = models.BooleanField(default=True)
     fecha_creacion = models.DateField(auto_now_add=True)
-    fecha_actualizacion = models.DateField(auto=True)
+    fecha_actualizacion = models.DateField(auto_now=True)
 
     class Meta:
         verbose_name = 'Ciudad'
@@ -226,7 +226,7 @@ class Tiquetes(models.Model):
     codigo = models.CharField(max_length=100, unique=True)
     activo = models.BooleanField(default=True)
     fecha_creacion = models.DateField(auto_now_add=True)
-    fecha_actualizacion = models.DateField(auto=True)
+    fecha_actualizacion = models.DateField(auto_now=True)
     
 
     class Meta:
