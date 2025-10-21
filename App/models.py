@@ -24,6 +24,14 @@ class Usuarios(models.Model):
     idUsuario = models.AutoField(primary_key=True)
     user = models.ForeignKey(User, on_delete=models.CASCADE, default=None, null=True)
     nombre = models.CharField(max_length=50)
+    primer_apellido = models.CharField(max_length=50,default=None, null=True)
+    segundo_apellido = models.CharField(max_length=50, default=None, null=True)
+    fecha_nacimiento = models.DateField(default=None, null=True)
+    generos = [
+        ('Masculino', 'Masculino'),
+        ('Femenino', 'Femenino'),
+    ]
+    genero = models.CharField(max_length=10, choices=generos, default=None, null=True)
     contraseña = models.CharField(max_length=128)
     numero_identificacion = models.CharField(max_length=50)
     fk_tipo_identificacion = models.ForeignKey(TipoIdentificacion, on_delete=models.CASCADE)
@@ -95,23 +103,6 @@ class Aviones(models.Model):
 
     def __str__(self):
         return f"Avion Serie: {self.matricula} - Modelo: {self.fk_modelo_avion.nombre}"
-
-class Asientos(models.Model):
-    
-    idAsiento = models.AutoField(primary_key=True)
-    fk_avion = models.ForeignKey(Aviones, on_delete=models.CASCADE)
-    numero_asiento = models.CharField(max_length=10)
-    activo = models.BooleanField(default=True)
-    fecha_creacion = models.DateField(auto_now_add=True)
-    fecha_actualizacion = models.DateField(auto_now=True)
-
-    class Meta:
-        verbose_name = 'Asiento'
-        verbose_name_plural = 'Asientos'
-        db_table = 'Asientos'
-
-    def __str__(self):
-        return f"Asiento: {self.numero_asiento} - Avion: {self.fk_avion.matricula}"
     
 class Ciudades(models.Model):
     
@@ -172,7 +163,7 @@ class Reservas(models.Model):
     idReserva = models.AutoField(primary_key=True)
     fk_vuelo = models.ForeignKey(Vuelos, on_delete=models.CASCADE)
     fk_usuario = models.ForeignKey(Usuarios, on_delete=models.CASCADE)
-    fk_asiento = models.ForeignKey(Asientos, on_delete=models.CASCADE)
+    asiento = models.CharField(max_length=3, default=None)
     activo = models.BooleanField(default=True)
     fecha_creacion = models.DateField(auto_now_add=True)
     fecha_actualizacion = models.DateField(auto_now=True)
@@ -183,7 +174,7 @@ class Reservas(models.Model):
         db_table = 'Reservas'
 
     def __str__(self):
-        return f"Vuelo: {self.fk_vuelo.idVuelo} - Usuario: {self.fk_usuario.nombre} - Asiento: {self.fk_asiento.numero_asiento}"
+        return f"Vuelo: {self.fk_vuelo.idVuelo} - Usuario: {self.fk_usuario.nombre}"
     
 class MetodosPago(models.Model):
     

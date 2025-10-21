@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import TipoIdentificacion, Usuarios, Aviones, Asientos, Ciudades, Aeropuertos, Vuelos, Reservas, MetodosPago, Pagos, Tiquetes
+from .models import TipoIdentificacion, Usuarios, Aviones, Ciudades, Aeropuertos, Vuelos, Reservas, MetodosPago, Pagos, Tiquetes
 
 class AdminTipoIdentificacion(admin.ModelAdmin):
     list_display = ('nombre', 'activo')
@@ -20,14 +20,7 @@ class AdminAviones(admin.ModelAdmin):
     list_filter = ('fk_modelo_avion', 'activo')
     search_fields = ('matricula', 'fk_modelo_avion')
 
-admin.site.register(Aviones, AdminAviones)  
-
-class AdminAsientos(admin.ModelAdmin):
-    list_display = ('numero_asiento', 'activo', 'fk_avion')
-    list_filter = ('activo', 'fk_avion')
-    search_fields = ('codigo',)
-    
-admin.site.register(Asientos, AdminAsientos)
+admin.site.register(Aviones, AdminAviones)
 
 class AdminCiudades(admin.ModelAdmin):
     list_display = ('nombre', 'activo')
@@ -50,7 +43,7 @@ class AdminVuelos(admin.ModelAdmin):
 admin.site.register(Vuelos, AdminVuelos)
 
 class AdminReservas(admin.ModelAdmin):
-    list_display = ('fk_vuelo', 'fk_usuario', 'fk_asiento')
+    list_display = ('fk_vuelo', 'fk_usuario')
     list_filter = ('fk_vuelo', 'fk_usuario')
     search_fields = ('fk_vuelo',)
     

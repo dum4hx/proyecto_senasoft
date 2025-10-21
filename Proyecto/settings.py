@@ -79,7 +79,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql',
         'HOST': 'localhost',
         'PORT': 5432,
-        'NAME': 'Senasoft',
+        'NAME': 'SenaSoft2',
         'USER': 'postgres',
         'PASSWORD': 'julianalzate06',
        
